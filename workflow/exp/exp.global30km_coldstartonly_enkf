@@ -40,12 +40,7 @@ export KEEPDATA=YES
 export IC_EXTRN_MDL_NAME="GEFS"
 export IC_EXTRN_MDL_FILENAME_PATTERN="gefs.@Y@m@d/@H/pgrb2ap5/gep#gmem#.t@Hz.pgrb2a.0p50.f^HHH^"
 export IC_EXTRN_MDL_FILENAME_PATTERN_B="gefs.@Y@m@d/@H/pgrb2bp5/gep#gmem#.t@Hz.pgrb2b.0p50.f^HHH^"
-export IC_EXTRN_MDL_BASEDIR="/gpfs/f6/bil-fire10-oar/world-shared/RRFS2_RETRO_DATA/May2024/GEFS"
 #
-export ACCOUNT="bil-fire2-oar"
-export QUEUE="normal"
-export PARTITION="batch"
-export CLUSTER="c6"
 export NODES_IC="<nodes>4:ppn=192</nodes>"
 export NODES_FCST="<nodes>4:ppn=192</nodes>"
 export NODES_MPASSIT="<nodes>1:ppn=160</nodes>"
@@ -65,3 +60,19 @@ export CYCLETHROTTLE=1
 #export GRAPHICS_TILES="full"  #NE NC NW SE SC SW EastCO"
 #export GRAPHICS_MODEL="global_mpas"
 #export NODES_GRAPHICS="<nodes>1:ppn=60</nodes>"
+#
+case ${MACHINE} in
+  "ursa")
+    export IC_EXTRN_MDL_BASEDIR="/scratch4/BMC/rtrr/RRFS2_RETRO_DATA/May2024/GEFS"
+    export ACCOUNT="wrfruc"
+    export QUEUE="batch"
+    export PARTITION="u1-compute"
+    ;;
+  "gaeac6")
+    export IC_EXTRN_MDL_BASEDIR="/gpfs/f6/bil-fire10-oar/world-shared/RRFS2_RETRO_DATA/May2024/GEFS"
+    export ACCOUNT="bil-fire2-oar"
+    export QUEUE="normal"
+    export PARTITION="batch"
+    export CLUSTER="c6"
+    ;;
+esac
